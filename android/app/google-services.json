@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "573174775269",
+    "project_id": "uaspbo3",
+    "storage_bucket": "uaspbo3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573174775269:android:8b22d163ae758d5dca830c",
+        "android_client_info": {
+          "package_name": "com.example.pbofp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALaRF8eUhL9x3vpOjwHNwos_TTton3TpE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
