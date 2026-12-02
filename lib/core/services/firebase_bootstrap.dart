@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
+import '../../firebase_options.dart';
 
 /// Menginisialisasi Firebase secara aman.
 ///
@@ -18,10 +19,13 @@ class FirebaseBootstrap {
   static Future<void> initialize() async {
     try {
       if (Firebase.apps.isEmpty) {
-        await Firebase.initializeApp();
+        await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
       }
       _isAvailable = true;
       _initError = null;
+      debugPrint('Firebase berhasil terhubung (Mode Cloud Aktif).');
     } catch (e, stack) {
       _isAvailable = false;
       _initError = e.toString();
