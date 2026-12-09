@@ -85,7 +85,6 @@ class DashboardScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
           children: [
-            // Hero Banner
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
@@ -171,10 +170,7 @@ class DashboardScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             const SizedBox(height: 16),
-
-            // Grid Statistik
             Row(
               children: [
                 Expanded(
@@ -222,10 +218,7 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             ),
-
             const SizedBox(height: 22),
-
-            // Kartu Terbaru
             _SectionHeader(
               title: 'Kartu Bisnis Terbaru',
               onSeeAll: () => onNavigateTab(1),
@@ -248,10 +241,7 @@ class DashboardScreen extends StatelessWidget {
                   onToggleFavorite: () => vault.toggleFavoriteCard(card),
                 ),
               ),
-
             const SizedBox(height: 16),
-
-            // Dokumen Terbaru
             _SectionHeader(
               title: 'Dokumen Arsip Terbaru',
               onSeeAll: () => onNavigateTab(2),
@@ -309,7 +299,7 @@ class _StatCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.12),
+                  color: color.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 22),

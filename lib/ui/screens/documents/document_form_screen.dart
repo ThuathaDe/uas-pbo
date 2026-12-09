@@ -218,7 +218,7 @@ class _DocumentFormScreenState extends State<DocumentFormScreen> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _category,
+              initialValue: _category,
               decoration: const InputDecoration(
                 labelText: 'Kategori Arsip',
                 prefixIcon: Icon(Icons.folder_outlined),

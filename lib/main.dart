@@ -6,6 +6,8 @@ import 'core/services/firebase_bootstrap.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/vault_provider.dart';
+import 'ui/screens/admin_dashboard_screen.dart';
+import 'ui/screens/auth/login_screen.dart';
 import 'ui/screens/home_shell.dart';
 
 Future<void> main() async {
@@ -30,7 +32,24 @@ class SmartCardVaultApp extends StatelessWidget {
         title: AppConstants.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
-        home: const HomeShell(),
+        home: Consumer<AuthProvider>(
+          builder: (context, auth, _) {
+            // Jika Firebase belum dikonfigurasi, tetap bisa masuk ke aplikasi (mode SQLite offline)
+            if (!auth.isFirebaseReady) {
+              return const HomeShell();
+            }
+
+            if (!auth.isAuthenticated) {
+              return const LoginScreen();
+            }
+
+            if (auth.isAdmin) {
+              return const AdminDashboardScreen();
+            }
+
+            return const HomeShell();
+          },
+        ),
       ),
     );
   }

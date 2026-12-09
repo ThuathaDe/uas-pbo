@@ -30,6 +30,7 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
     final email = _emailController.text.trim();
     final pass = _passwordController.text;
     if (email.isEmpty || pass.length < 6) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Masukkan email valid & password minimal 6 karakter.'),
@@ -57,7 +58,6 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
         children: [
-          // Status SQLite & Firebase
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -99,10 +99,7 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
               ),
             ),
           ),
-
           const SizedBox(height: 14),
-
-          // Tombol Sinkronisasi Manual
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -146,9 +143,7 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
-                      onPressed: vault.isSyncing
-                          ? null
-                          : () => vault.syncNow(),
+                      onPressed: vault.isSyncing ? null : () => vault.syncNow(),
                       icon: vault.isSyncing
                           ? const SizedBox(
                               width: 18,
@@ -170,27 +165,24 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
               ),
             ),
           ),
-
           const SizedBox(height: 14),
-
-          // Autentikasi Firebase
           if (!auth.isFirebaseReady)
-            Card(
-              color: const Color(0xFFFFFBEB),
+            const Card(
+              color: Color(0xFFFFFBEB),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Petunjuk Aktivasi Firebase',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: AppTheme.accentGold,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    const Text(
+                    SizedBox(height: 6),
+                    Text(
                       '1. Buat project di Firebase Console (aktifkan Auth & Firestore).\n'
                       '2. Jalankan `flutterfire configure` atau pasang `google-services.json` di android/app/.\n'
                       '3. Selama belum dikonfigurasi, seluruh CRUD SQLite & OCR Flutter Vision tetap berjalan 100% offline.',

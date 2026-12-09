@@ -13,17 +13,17 @@ class SyncBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color bg, Color fg, IconData icon) = switch (status) {
       SyncStatus.synced => (
-          AppTheme.successGreen.withOpacity(0.12),
+          AppTheme.successGreen.withValues(alpha: 0.12),
           AppTheme.successGreen,
           Icons.cloud_done_outlined,
         ),
       SyncStatus.pending => (
-          AppTheme.accentGold.withOpacity(0.14),
+          AppTheme.accentGold.withValues(alpha: 0.14),
           AppTheme.accentGold,
           Icons.cloud_upload_outlined,
         ),
       SyncStatus.localOnly => (
-          const Color(0xFF64748B).withOpacity(0.14),
+          const Color(0xFF64748B).withValues(alpha: 0.14),
           const Color(0xFF475569),
           Icons.sd_storage_outlined,
         ),

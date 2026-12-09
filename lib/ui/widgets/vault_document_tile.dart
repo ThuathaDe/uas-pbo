@@ -45,7 +45,7 @@ class VaultDocumentTile extends StatelessWidget {
                 width: 46,
                 height: 46,
                 decoration: BoxDecoration(
-                  color: AppTheme.accentTeal.withOpacity(0.12),
+                  color: AppTheme.accentTeal.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(
