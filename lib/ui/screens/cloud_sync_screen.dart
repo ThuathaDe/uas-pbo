@@ -58,6 +58,7 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
         children: [
+          // Status SQLite & Firebase
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -99,7 +100,10 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
               ),
             ),
           ),
+
           const SizedBox(height: 14),
+
+          // Tombol Sinkronisasi Manual
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -165,7 +169,10 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
               ),
             ),
           ),
+
           const SizedBox(height: 14),
+
+          // Autentikasi Firebase
           if (!auth.isFirebaseReady)
             const Card(
               color: Color(0xFFFFFBEB),
@@ -265,8 +272,11 @@ class _CloudSyncScreenState extends State<CloudSyncScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      runSpacing: 4,
                       children: [
                         TextButton(
                           onPressed: () {
